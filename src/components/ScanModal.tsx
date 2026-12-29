@@ -486,15 +486,6 @@ export function ScanModal({
                     <ClipboardPaste className="h-3.5 w-3.5" aria-hidden="true" />
                     Paste from Clipboard
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={loadSampleImage}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer dark:border-[#2A3346] dark:bg-[#141A26] dark:text-slate-200 dark:hover:bg-[#1A2232]"
-                  >
-                    <Crop className="h-3.5 w-3.5" aria-hidden="true" />
-                    Try Your Exness Screenshot
-                  </button>
                 </div>
               </div>
             </div>
