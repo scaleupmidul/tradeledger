@@ -59,7 +59,7 @@ export function DateRangeControl({ value, onChange }: DateRangeControlProps) {
               key={opt.id}
               type="button"
               onClick={() => handleSelectPreset(opt.id)}
-              className={`inline-flex h-8 items-center gap-1 rounded-md px-2.5 sm:px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex h-8 lg:h-9 items-center gap-1.5 rounded-md px-2.5 sm:px-3 lg:px-3.5 text-xs lg:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
