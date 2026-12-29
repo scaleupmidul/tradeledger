@@ -48,7 +48,7 @@ export function DateRangeControl({ value, onChange }: DateRangeControlProps) {
 
   return (
     <div className="relative max-w-full">
-      <div className="inline-flex max-w-full items-center rounded-lg border border-slate-200 bg-white p-0.5 dark:border-[#1E2532] dark:bg-[#111620]">
+      <div className="inline-flex max-w-full items-center overflow-x-auto rounded-lg border border-slate-200 bg-white p-0.5 dark:border-[#1E2532] dark:bg-[#111620]">
         {DATE_PRESETS.map((opt) => {
           const isActive =
             opt.id === 'custom'
@@ -59,7 +59,7 @@ export function DateRangeControl({ value, onChange }: DateRangeControlProps) {
               key={opt.id}
               type="button"
               onClick={() => handleSelectPreset(opt.id)}
-              className={`inline-flex h-8 lg:h-9 items-center gap-1.5 rounded-md px-2.5 sm:px-3 lg:px-3.5 text-xs lg:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex h-8 lg:h-9 items-center gap-1 sm:gap-1.5 rounded-md px-2 sm:px-3 lg:px-3.5 text-[11px] sm:text-xs lg:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActive
                   ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
