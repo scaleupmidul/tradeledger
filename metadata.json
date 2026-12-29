@@ -1,0 +1,6 @@
+{
+  "name": "TradeLedger",
+  "description": "Minimal trade calculation, screenshot OCR scanning, and performance tracking backed by MongoDB Atlas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
