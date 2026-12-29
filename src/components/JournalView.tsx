@@ -185,10 +185,10 @@ export function JournalView({
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-slate-950 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-950 dark:text-white">
             Trade Journal
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+          <p className="mt-1 text-xs lg:text-sm text-slate-500 dark:text-slate-400 tabular-nums">
             Showing {trades.length} of {totalMatching} ({bounds.label}) · Net{' '}
             <span
               className={
@@ -208,25 +208,25 @@ export function JournalView({
           <a
             href={exportUrl}
             download="tradeledger-export.csv"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
+            className="inline-flex h-9 lg:h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 lg:px-4 text-xs lg:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
             Export CSV
           </a>
           <button
             type="button"
             onClick={onOpenNewTrade}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
+            className="inline-flex h-9 lg:h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 lg:px-4 text-xs lg:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <Plus className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
             Log Trade
           </button>
           <button
             type="button"
             onClick={onOpenScanner}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-9 lg:h-10 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 lg:px-4 text-xs lg:text-sm font-semibold text-white transition-colors hover:bg-blue-500 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <ScanLine className="h-3.5 w-3.5" aria-hidden="true" />
+            <ScanLine className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
             Scan OCR
           </button>
         </div>
@@ -255,7 +255,7 @@ export function JournalView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search symbol, ticket, reason, note..."
-              className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="h-9 lg:h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs lg:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
 
@@ -263,7 +263,7 @@ export function JournalView({
             aria-label="Filter by symbol"
             value={symbolFilter}
             onChange={(e) => setSymbolFilter(e.target.value)}
-            className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 focus:border-blue-500 focus:outline-none dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200"
+            className="h-9 lg:h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs lg:text-sm font-medium text-slate-700 focus:border-blue-500 focus:outline-none dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200"
           >
             <option value="ALL">All symbols</option>
             {symbols.map((sym) => (
@@ -288,7 +288,7 @@ export function JournalView({
               key={f.id}
               type="button"
               onClick={() => setFilterMode(f.id)}
-              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-8 lg:h-9 rounded-md px-3 lg:px-3.5 text-xs lg:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filterMode === f.id
                   ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
@@ -368,7 +368,7 @@ export function JournalView({
           <>
             {/* Desktop Data Grid */}
             <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-xs lg:text-[14px]">
                 <thead className="border-b border-slate-200 bg-slate-50/70 text-slate-500 dark:border-[#1E2532] dark:bg-[#0D1119] dark:text-slate-400">
                   <tr>
                     <th className="w-10 px-4 py-3">
