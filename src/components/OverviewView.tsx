@@ -85,14 +85,14 @@ export function OverviewView({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-slate-950 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-950 dark:text-white">
               Trading Overview
             </h1>
             {fetching && (
               <Loader2 className="h-4 w-4 animate-spin text-blue-500 shrink-0" aria-label="Loading date range" />
             )}
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
             <span className="font-mono tabular-nums">{account.accountId || 'Account'}</span>
             <span aria-hidden="true">·</span>
             <span>{account.accountType} ({account.currency})</span>
@@ -118,7 +118,7 @@ export function OverviewView({
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:text-slate-950 cursor-pointer shrink-0 dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-300 dark:hover:text-white"
+            className="flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:text-slate-950 cursor-pointer shrink-0 dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-300 dark:hover:text-white"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -126,9 +126,9 @@ export function OverviewView({
           <button
             type="button"
             onClick={onOpenNewTrade}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
+            className="inline-flex h-9 lg:h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 lg:px-4 text-xs lg:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer dark:border-[#1E2532] dark:bg-[#111620] dark:text-slate-200 dark:hover:bg-[#161D2B]"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <Plus className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
             Log Trade
           </button>
         </div>
@@ -140,17 +140,17 @@ export function OverviewView({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-blue-600 dark:border-[#232B3A] dark:bg-[#161C28] dark:text-blue-400">
             <ScanLine className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 className="mt-4 font-display text-lg font-semibold text-slate-950 dark:text-white text-balance">
+          <h2 className="mt-4 font-display text-lg lg:text-xl font-semibold text-slate-950 dark:text-white text-balance">
             Your trade ledger is ready
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="mx-auto mt-1.5 max-w-md text-sm lg:text-[15px] text-slate-500 dark:text-slate-400 leading-relaxed">
             Paste or upload an Exness, MT4, or MT5 screenshot to select exact lines or import the full table automatically.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={onOpenScanner}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-600 px-5 text-xs font-semibold text-white transition-colors hover:bg-blue-500 cursor-pointer"
+              className="inline-flex h-10 lg:h-11 items-center gap-2 rounded-lg bg-blue-600 px-5 lg:px-6 text-xs lg:text-sm font-semibold text-white transition-colors hover:bg-blue-500 cursor-pointer"
             >
               <ScanLine className="h-4 w-4" aria-hidden="true" />
               Scan Screenshot
@@ -158,10 +158,10 @@ export function OverviewView({
             <button
               type="button"
               onClick={onRunSampleScan}
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 cursor-pointer dark:border-[#2A3346] dark:bg-[#141A26] dark:text-slate-200 dark:hover:bg-[#1A2232]"
+              className="inline-flex h-10 lg:h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 lg:px-6 text-xs lg:text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 cursor-pointer dark:border-[#2A3346] dark:bg-[#141A26] dark:text-slate-200 dark:hover:bg-[#1A2232]"
             >
               Try Your Exness Screenshot
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -198,9 +198,9 @@ export function OverviewView({
             className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 dark:border-[#1E2532] dark:bg-[#1E2532]"
           >
             <div className="bg-white p-5 sm:p-6 dark:bg-[#111620]">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Net P/L</p>
+              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Net P/L</p>
               <p
-                className={`mt-2 font-mono text-xl sm:text-2xl font-semibold tabular-nums tracking-tight ${
+                className={`mt-2 font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight ${
                   analytics.netPnl > 0
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : analytics.netPnl < 0
@@ -210,38 +210,38 @@ export function OverviewView({
               >
                 {formatMoney(analytics.netPnl, account.currency, true)}
               </p>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <p className="mt-1.5 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                 Expectancy {formatMoney(analytics.expectancy, account.currency, true)}
               </p>
             </div>
 
             <div className="bg-white p-5 sm:p-6 dark:bg-[#111620]">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Win Rate</p>
-              <p className="mt-2 font-mono text-xl sm:text-2xl font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
+              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Win Rate</p>
+              <p className="mt-2 font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
                 {analytics.winRate.toFixed(1)}%
               </p>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <p className="mt-1.5 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                 {analytics.wins}W · {analytics.losses}L
                 {analytics.breakeven > 0 ? ` · ${analytics.breakeven}BE` : ''}
               </p>
             </div>
 
             <div className="bg-white p-5 sm:p-6 dark:bg-[#111620]">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Profit Factor</p>
-              <p className="mt-2 font-mono text-xl sm:text-2xl font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
+              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Profit Factor</p>
+              <p className="mt-2 font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
                 {analytics.profitFactor === null ? '∞' : analytics.profitFactor.toFixed(2)}
               </p>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <p className="mt-1.5 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                 Avg +{formatNumber(analytics.avgWin)} / -{formatNumber(analytics.avgLoss)}
               </p>
             </div>
 
             <div className="bg-white p-5 sm:p-6 dark:bg-[#111620]">
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Trades &amp; Drawdown</p>
-              <p className="mt-2 font-mono text-xl sm:text-2xl font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
+              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Trades &amp; Drawdown</p>
+              <p className="mt-2 font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
                 {analytics.totalTrades}
               </p>
-              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <p className="mt-1.5 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
                 {formatNumber(analytics.totalVolume)} lots · DD {formatNumber(analytics.maxDrawdownPercent, 1)}%
               </p>
             </div>
@@ -253,14 +253,14 @@ export function OverviewView({
             <div className="lg:col-span-2 flex flex-col rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-[#1E2532] dark:bg-[#111620]">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <div>
-                  <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
                     Equity Curve
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
                     {rangeMeta.label} · {analytics.totalTrades} closed position{analytics.totalTrades === 1 ? '' : 's'}
                   </p>
                 </div>
-                <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                <span className="font-mono text-xs lg:text-[13px] tabular-nums text-slate-500 dark:text-slate-400">
                   Best +{formatNumber(analytics.largestWin)} · Worst {formatNumber(analytics.largestLoss)}
                 </span>
               </div>
@@ -285,13 +285,13 @@ export function OverviewView({
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
                     <XAxis
                       dataKey="label"
-                      tick={{ fill: axisColor, fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                      tick={{ fill: axisColor, fontSize: 12, fontFamily: 'JetBrains Mono' }}
                       tickLine={false}
                       axisLine={false}
                       interval="preserveStartEnd"
                     />
                     <YAxis
-                      tick={{ fill: axisColor, fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                      tick={{ fill: axisColor, fontSize: 12, fontFamily: 'JetBrains Mono' }}
                       tickLine={false}
                       axisLine={false}
                       domain={['auto', 'auto']}
@@ -303,7 +303,7 @@ export function OverviewView({
                         backgroundColor: tooltipBg,
                         border: `1px solid ${tooltipBorder}`,
                         borderRadius: '8px',
-                        fontSize: '12px',
+                        fontSize: '13px',
                         color: tooltipText,
                         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
                       }}
@@ -341,10 +341,10 @@ export function OverviewView({
             {/* Daily P/L Breakdown */}
             <div className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-[#1E2532] dark:bg-[#111620]">
               <div className="mb-5">
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
                   Daily P/L
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
                   Session profit or loss for {rangeMeta.label.toLowerCase()}
                 </p>
               </div>
@@ -355,12 +355,12 @@ export function OverviewView({
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: axisColor, fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                      tick={{ fill: axisColor, fontSize: 12, fontFamily: 'JetBrains Mono' }}
                       tickLine={false}
                       axisLine={false}
                     />
                     <YAxis
-                      tick={{ fill: axisColor, fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                      tick={{ fill: axisColor, fontSize: 12, fontFamily: 'JetBrains Mono' }}
                       tickLine={false}
                       axisLine={false}
                       domain={[
@@ -376,7 +376,7 @@ export function OverviewView({
                         backgroundColor: tooltipBg,
                         border: `1px solid ${tooltipBorder}`,
                         borderRadius: '8px',
-                        fontSize: '12px',
+                        fontSize: '13px',
                         color: tooltipText,
                         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
                       }}
@@ -405,7 +405,7 @@ export function OverviewView({
                 </ResponsiveContainer>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-[#1E2532] dark:text-slate-400 tabular-nums">
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs lg:text-[13px] text-slate-500 dark:border-[#1E2532] dark:text-slate-400 tabular-nums">
                 <span>Buy {analytics.buyCount} ({analytics.buyWinRate}% W)</span>
                 <span>Sell {analytics.sellCount} ({analytics.sellWinRate}% W)</span>
               </div>
@@ -416,12 +416,12 @@ export function OverviewView({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
             <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#1E2532] dark:bg-[#111620]">
               <div className="border-b border-slate-100 px-5 py-4 sm:px-6 dark:border-[#1E2532]">
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
                   Performance by Symbol
                 </h2>
               </div>
               <div className="overflow-x-auto flex-1">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-xs lg:text-sm">
                   <thead className="border-b border-slate-100 text-slate-500 dark:border-[#1E2532] dark:text-slate-400">
                     <tr>
                       <th className="px-5 py-3 font-medium">Symbol</th>
@@ -434,20 +434,20 @@ export function OverviewView({
                   <tbody className="divide-y divide-slate-100 dark:divide-[#1A202C]">
                     {analytics.symbolBreakdown.map((sym) => (
                       <tr key={sym.symbol} className="hover:bg-slate-50/70 dark:hover:bg-[#161C28]">
-                        <td className="px-5 py-3 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                        <td className="px-5 py-3 lg:py-3.5 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                           {sym.symbol}
                         </td>
-                        <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                        <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                           {sym.trades}
                         </td>
-                        <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                        <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                           {sym.winRate.toFixed(0)}%
                         </td>
-                        <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                        <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                           {formatNumber(sym.volume)}
                         </td>
                         <td
-                          className={`px-5 py-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${
+                          className={`px-5 py-3 lg:py-3.5 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${
                             sym.netPnl > 0
                               ? 'text-emerald-600 dark:text-emerald-400'
                               : sym.netPnl < 0
@@ -466,16 +466,16 @@ export function OverviewView({
 
             <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#1E2532] dark:bg-[#111620]">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6 dark:border-[#1E2532]">
-                <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
                   Recent Closed Positions
                 </h2>
                 <button
                   type="button"
                   onClick={onOpenJournal}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
+                  className="inline-flex items-center gap-1 text-xs lg:text-sm font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
                 >
                   Open Journal
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
                 </button>
               </div>
               <div className="divide-y divide-slate-100 flex-1 dark:divide-[#1A202C]">
@@ -484,10 +484,10 @@ export function OverviewView({
                     key={t.id}
                     type="button"
                     onClick={() => onEditTrade(t)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-3 text-left transition-colors hover:bg-slate-50/70 cursor-pointer dark:hover:bg-[#161C28]"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-3 lg:py-3.5 text-left transition-colors hover:bg-slate-50/70 cursor-pointer dark:hover:bg-[#161C28]"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs">
+                      <div className="flex items-center gap-2 text-xs lg:text-sm">
                         <span className="font-semibold text-slate-900 dark:text-slate-100">{t.symbol}</span>
                         <span
                           className={
@@ -503,13 +503,13 @@ export function OverviewView({
                           {t.volume} lot
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 truncate text-[11px] lg:text-xs text-slate-500 dark:text-slate-400">
                         {t.closeTime || t.openTime || 'Closed'}
                         {t.reason ? ` · ${t.reason}` : ''}
                       </p>
                     </div>
                     <span
-                      className={`font-mono text-xs font-semibold tabular-nums whitespace-nowrap ${
+                      className={`font-mono text-xs lg:text-sm font-semibold tabular-nums whitespace-nowrap ${
                         t.pnl > 0
                           ? 'text-emerald-600 dark:text-emerald-400'
                           : t.pnl < 0
