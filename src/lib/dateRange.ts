@@ -1,4 +1,4 @@
-export type DatePreset = 'today' | '7d' | '30d' | '3m' | '6m' | '1y' | 'all' | 'custom';
+export type DatePreset = 'today' | 'yesterday' | '7d' | '30d' | '3m' | '6m' | '1y' | 'all' | 'custom';
 
 export interface DateRangeValue {
   preset: DatePreset;
@@ -8,6 +8,7 @@ export interface DateRangeValue {
 
 export const DATE_PRESETS: Array<{ id: DatePreset; label: string; longLabel: string }> = [
   { id: 'today', label: 'Today', longLabel: 'Today' },
+  { id: 'yesterday', label: 'Yesterday', longLabel: 'Yesterday' },
   { id: '7d', label: '7D', longLabel: 'Last 7 days' },
   { id: '30d', label: '30D', longLabel: 'Last 30 days' },
   { id: 'all', label: 'All', longLabel: 'All time' },
@@ -26,6 +27,11 @@ export function resolveDateRangeBounds(range: DateRangeValue): {
     case 'today': {
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
       return { from: start, to: endOfToday, label: 'Today' };
+    }
+    case 'yesterday': {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 0, 0, 0, 0).getTime();
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 23, 59, 59, 999).getTime();
+      return { from: start, to: end, label: 'Yesterday' };
     }
     case '7d':
       return { from: now.getTime() - 7 * 24 * 60 * 60 * 1000, to: endOfToday, label: 'Last 7 days' };
