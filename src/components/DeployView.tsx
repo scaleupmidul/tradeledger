@@ -116,50 +116,50 @@ export function DeployView({ account, totalAllTrades, onAccountUpdated, onDataCh
   };
 
   const inputClass =
-    'h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100';
-  const labelClass = 'block text-xs font-medium text-slate-600 mb-1.5 dark:text-slate-400';
+    'h-10 lg:h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm lg:text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100';
+  const labelClass = 'block text-xs lg:text-sm font-medium text-slate-600 mb-1.5 dark:text-slate-400';
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-slate-950 dark:text-white">
+        <h1 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-950 dark:text-white">
           Settings &amp; Deployment
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
           Manage your trading account defaults and deploy to MongoDB Atlas, GitHub, and Vercel.
         </p>
       </div>
 
       {/* Environment Summary Row */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 dark:border-[#1E2532] dark:bg-[#1E2532]">
-        <div className="bg-white p-5 dark:bg-[#111620]">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Database Engine</p>
-          <p className="mt-1.5 text-sm font-semibold text-slate-950 dark:text-white">
+        <div className="bg-white p-5 lg:p-6 dark:bg-[#111620]">
+          <p className="text-xs lg:text-sm text-slate-500 dark:text-slate-400">Database Engine</p>
+          <p className="mt-1.5 text-sm lg:text-base font-semibold text-slate-950 dark:text-white">
             {status?.storageEngine === 'mongodb' ? 'MongoDB Atlas Connected' : 'Local Preview Fallback'}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400">
             {status?.storageEngine === 'mongodb'
               ? `Database: ${status.dbName}`
               : 'Set MONGODB_URI in Vercel to switch to Atlas'}
           </p>
         </div>
 
-        <div className="bg-white p-5 dark:bg-[#111620]">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Saved Records</p>
-          <p className="mt-1.5 font-mono text-sm font-semibold tabular-nums text-slate-950 dark:text-white">
+        <div className="bg-white p-5 lg:p-6 dark:bg-[#111620]">
+          <p className="text-xs lg:text-sm text-slate-500 dark:text-slate-400">Saved Records</p>
+          <p className="mt-1.5 font-mono text-sm lg:text-base font-semibold tabular-nums text-slate-950 dark:text-white">
             {totalAllTrades} trade{totalAllTrades === 1 ? '' : 's'}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400">
             Deduplicated automatically by ticket ID
           </p>
         </div>
 
-        <div className="bg-white p-5 dark:bg-[#111620]">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Screenshot OCR</p>
-          <p className="mt-1.5 text-sm font-semibold text-slate-950 dark:text-white">
+        <div className="bg-white p-5 lg:p-6 dark:bg-[#111620]">
+          <p className="text-xs lg:text-sm text-slate-500 dark:text-slate-400">Screenshot OCR</p>
+          <p className="mt-1.5 text-sm lg:text-base font-semibold text-slate-950 dark:text-white">
             {status?.geminiConfigured ? 'Ready' : 'Key Required'}
           </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400">
             Server-side image-to-data extraction
           </p>
         </div>
@@ -334,15 +334,15 @@ export function DeployView({ account, totalAllTrades, onAccountUpdated, onDataCh
         {/* Right: MongoDB Atlas + GitHub + Vercel Guide */}
         <div className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-6 dark:border-[#1E2532] dark:bg-[#111620]">
           <div className="border-b border-slate-100 pb-3 dark:border-[#1E2532]">
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
               MongoDB Atlas, GitHub &amp; Vercel Deployment
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
               The repository includes <code className="font-mono">vercel.json</code> and <code className="font-mono">api/index.ts</code> pre-configured for serverless deployment.
             </p>
           </div>
 
-          <div className="space-y-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <div className="space-y-5 text-xs lg:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             <div>
               <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                 01. Create your MongoDB Atlas Cluster
@@ -360,13 +360,13 @@ export function DeployView({ account, totalAllTrades, onAccountUpdated, onDataCh
                 <button
                   type="button"
                   onClick={() => void handleCopy(GIT_COMMANDS, 'git')}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
+                  className="inline-flex items-center gap-1 text-[11px] lg:text-xs font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
                 >
-                  {copiedKey === 'git' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === 'git' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedKey === 'git' ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-mono text-[11px] leading-relaxed text-slate-800 dark:border-[#1E2532] dark:bg-[#0B0E14] dark:text-slate-300">
+              <pre className="mt-2 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-mono text-[11px] lg:text-[13px] leading-relaxed text-slate-800 dark:border-[#1E2532] dark:bg-[#0B0E14] dark:text-slate-300">
                 {GIT_COMMANDS}
               </pre>
             </div>
