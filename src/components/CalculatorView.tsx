@@ -90,8 +90,8 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
   }, [symbol, side, simLot, entryPrice, simClose, simSwap, accountType, currency]);
 
   const inputClass =
-    'h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-mono tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100 dark:placeholder:text-slate-500';
-  const labelClass = 'block text-xs font-medium text-slate-600 mb-1.5 dark:text-slate-400';
+    'h-10 lg:h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm lg:text-[15px] font-mono tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100 dark:placeholder:text-slate-500';
+  const labelClass = 'block text-xs lg:text-sm font-medium text-slate-600 mb-1.5 dark:text-slate-400';
 
   const slInvalid =
     Number(entryPrice) > 0 &&
@@ -104,10 +104,10 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-slate-950 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-950 dark:text-white">
             Trade Calculator
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
             Exact lot sizing, risk-to-reward, margin, and P/L math for Standard (USD) and Exness Standard Cent (USC).
           </p>
         </div>
@@ -124,7 +124,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
               key={tab.id}
               type="button"
               onClick={() => setMode(tab.id)}
-              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-8 lg:h-9 rounded-md px-3 lg:px-4 text-xs lg:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 mode === tab.id
                   ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100'
@@ -140,10 +140,10 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-[#1E2532] dark:bg-[#111620]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6 dark:border-[#1E2532]">
             <div>
-              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-sm lg:text-base font-semibold text-slate-900 dark:text-slate-100">
                 Value per Pip Reference ({accountType} · {currency})
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs lg:text-sm text-slate-500 dark:text-slate-400">
                 Approximate value of 1 pip move in {currency} across common lot sizes.
               </p>
             </div>
@@ -156,7 +156,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                     setAccountType(t);
                     setCurrency(t === 'Cent' ? 'USC' : 'USD');
                   }}
-                  className={`h-7 rounded-md px-3 text-xs font-medium cursor-pointer ${
+                  className={`h-7 lg:h-8 rounded-md px-3 lg:px-3.5 text-xs lg:text-[13px] font-medium cursor-pointer ${
                     accountType === t
                       ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
                       : 'text-slate-500 dark:text-slate-400'
@@ -169,7 +169,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-xs lg:text-sm">
               <thead className="border-b border-slate-100 bg-slate-50/70 text-slate-500 dark:border-[#1E2532] dark:bg-[#0D1119] dark:text-slate-400">
                 <tr>
                   <th className="px-5 py-3 font-medium">Instrument</th>
@@ -241,7 +241,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                         setAccountType(t);
                         setCurrency(t === 'Cent' ? 'USC' : 'USD');
                       }}
-                      className={`h-8 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`h-8 lg:h-9 rounded-md text-xs lg:text-[13px] font-semibold transition-colors cursor-pointer ${
                         accountType === t
                           ? 'bg-white text-slate-950 shadow-xs dark:bg-[#1F2737] dark:text-white'
                           : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -255,14 +255,14 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="c-bal" className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                  <label htmlFor="c-bal" className="text-xs lg:text-sm font-medium text-slate-600 dark:text-slate-400">
                     Account Balance ({currency})
                   </label>
                   {trackedBalance > 0 && (
                     <button
                       type="button"
                       onClick={() => setBalance(String(trackedBalance))}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
+                      className="inline-flex items-center gap-1 text-[11px] lg:text-xs font-medium text-blue-600 hover:underline cursor-pointer dark:text-blue-400"
                     >
                       <RefreshCw className="h-3 w-3" aria-hidden="true" />
                       Sync ({formatNumber(trackedBalance)})
@@ -288,7 +288,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                   id="c-sym"
                   value={symbol}
                   onChange={(e) => handleSymbolChange(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100"
+                  className="h-10 lg:h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm lg:text-[15px] text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100"
                 >
                   {INSTRUMENTS.map((i) => (
                     <option key={i.symbol} value={i.symbol}>
@@ -306,7 +306,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                       key={s}
                       type="button"
                       onClick={() => setSide(s)}
-                      className={`h-8 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`h-8 lg:h-9 rounded-md text-xs lg:text-[13px] font-semibold transition-colors cursor-pointer ${
                         side === s
                           ? s === 'Buy'
                             ? 'bg-blue-600 text-white'
@@ -341,7 +341,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                       id="c-lev"
                       value={leverage}
                       onChange={(e) => setLeverage(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-mono text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100"
+                      className="h-10 lg:h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm lg:text-[15px] font-mono text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[#252E3F] dark:bg-[#0D1119] dark:text-slate-100"
                     >
                       <option value="100">1:100</option>
                       <option value="200">1:200</option>
@@ -354,13 +354,13 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
 
                 {/* Quick Risk Preset buttons */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">Quick risk:</span>
+                  <span className="text-xs lg:text-[13px] text-slate-500 dark:text-slate-400">Quick risk:</span>
                   {['0.5', '1', '2', '3', '5'].map((pct) => (
                     <button
                       key={pct}
                       type="button"
                       onClick={() => setRiskPercent(pct)}
-                      className={`h-7 rounded-md px-2.5 text-xs font-mono font-medium transition-colors cursor-pointer ${
+                      className={`h-7 lg:h-8 rounded-md px-2.5 lg:px-3 text-xs lg:text-[13px] font-mono font-medium transition-colors cursor-pointer ${
                         riskPercent === pct
                           ? 'bg-blue-600 text-white'
                           : 'border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-[#252E3F] dark:text-slate-300 dark:hover:bg-[#161C28]'
@@ -469,15 +469,15 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
             {mode === 'position' ? (
               <>
                 <div>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">
                     Recommended Lot Size
                   </p>
-                  <p className="mt-2 font-mono text-4xl font-semibold tracking-tight tabular-nums text-slate-950 dark:text-white">
+                  <p className="mt-2 font-mono text-4xl lg:text-[42px] font-semibold tracking-tight tabular-nums text-slate-950 dark:text-white">
                     {posResult ? posResult.lotSize.toFixed(2) : '—'}
-                    <span className="ml-2 text-base font-normal text-slate-500 dark:text-slate-400">lots</span>
+                    <span className="ml-2 text-base lg:text-lg font-normal text-slate-500 dark:text-slate-400">lots</span>
                   </p>
 
-                  <div className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-xs dark:divide-[#1A202C] dark:border-[#1E2532]">
+                  <div className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-xs lg:text-sm dark:divide-[#1A202C] dark:border-[#1E2532]">
                     <div className="flex items-center justify-between py-3">
                       <span className="text-slate-500 dark:text-slate-400">Risk Amount</span>
                       <span className="font-mono font-semibold tabular-nums text-red-600 dark:text-red-400">
@@ -537,20 +537,20 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                       currency,
                     })
                   }
-                  className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-40 cursor-pointer"
+                  className="mt-6 inline-flex h-10 lg:h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-xs lg:text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-40 cursor-pointer"
                 >
                   Log Setup to Journal
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
                 </button>
               </>
             ) : (
               <>
                 <div>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">
                     Simulated Net P/L
                   </p>
                   <p
-                    className={`mt-2 font-mono text-4xl font-semibold tracking-tight tabular-nums ${
+                    className={`mt-2 font-mono text-4xl lg:text-[42px] font-semibold tracking-tight tabular-nums ${
                       pnlResult.pnl > 0
                         ? 'text-emerald-600 dark:text-emerald-400'
                         : pnlResult.pnl < 0
@@ -561,7 +561,7 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                     {formatMoney(pnlResult.pnl, currency, true)}
                   </p>
 
-                  <div className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-xs dark:divide-[#1A202C] dark:border-[#1E2532]">
+                  <div className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-xs lg:text-sm dark:divide-[#1A202C] dark:border-[#1E2532]">
                     <div className="flex items-center justify-between py-3">
                       <span className="text-slate-500 dark:text-slate-400">Price Move</span>
                       <span className="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
@@ -597,10 +597,10 @@ export function CalculatorView({ account, trackedBalance, onLogFromCalculator }:
                       currency,
                     })
                   }
-                  className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-500 cursor-pointer"
+                  className="mt-6 inline-flex h-10 lg:h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-xs lg:text-sm font-semibold text-white transition-colors hover:bg-blue-500 cursor-pointer"
                 >
                   Save Trade to Journal
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" aria-hidden="true" />
                 </button>
               </>
             )}
