@@ -20,7 +20,7 @@ export function Navbar({ activeTab, onSelectTab, onOpenScanner }: NavbarProps) {
     <>
       {/* Desktop Top Bar — strict 3-zone contract: Wordmark | Nav Links | 1 Primary CTA */}
       <header className="sticky top-0 z-30 h-14 border-b border-slate-200/80 bg-[#F6F7F9]/90 backdrop-blur-md dark:border-[#1E2532] dark:bg-[#0B0E14]/90">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="flex h-full w-full items-center justify-between gap-8 px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
