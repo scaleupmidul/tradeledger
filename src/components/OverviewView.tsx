@@ -216,13 +216,20 @@ export function OverviewView({
             </div>
 
             <div className="bg-white p-5 sm:p-6 dark:bg-[#111620]">
-              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Win Rate</p>
-              <p className="mt-2 font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
-                {analytics.winRate.toFixed(1)}%
-              </p>
+              <p className="text-xs lg:text-sm font-medium text-slate-500 dark:text-slate-400">Win Rate · W/L</p>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <p className="font-mono text-xl sm:text-2xl lg:text-[30px] font-semibold tabular-nums tracking-tight text-slate-950 dark:text-white">
+                  {analytics.winRate.toFixed(1)}%
+                </p>
+                <span className="font-mono text-base sm:text-lg lg:text-xl font-semibold tabular-nums">
+                  <span className="text-emerald-600 dark:text-emerald-400">{analytics.wins}</span>
+                  <span className="text-slate-400 dark:text-slate-500">/</span>
+                  <span className="text-red-600 dark:text-red-400">{analytics.losses}</span>
+                </span>
+              </div>
               <p className="mt-1.5 text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
-                {analytics.wins}W · {analytics.losses}L
-                {analytics.breakeven > 0 ? ` · ${analytics.breakeven}BE` : ''}
+                {analytics.wins} win · {analytics.losses} loss
+                {analytics.breakeven > 0 ? ` · ${analytics.breakeven} BE` : ''}
               </p>
             </div>
 
@@ -426,6 +433,7 @@ export function OverviewView({
                     <tr>
                       <th className="px-5 py-3 font-medium">Symbol</th>
                       <th className="px-3 py-3 text-right font-medium">Trades</th>
+                      <th className="px-3 py-3 text-right font-medium">W/L</th>
                       <th className="px-3 py-3 text-right font-medium">Win %</th>
                       <th className="px-3 py-3 text-right font-medium">Lots</th>
                       <th className="px-5 py-3 text-right font-medium">Net P/L</th>
@@ -439,6 +447,11 @@ export function OverviewView({
                         </td>
                         <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                           {sym.trades}
+                        </td>
+                        <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums whitespace-nowrap">
+                          <span className="text-emerald-600 dark:text-emerald-400 font-medium">{sym.wins}</span>
+                          <span className="text-slate-400 dark:text-slate-500">/</span>
+                          <span className="text-red-600 dark:text-red-400 font-medium">{sym.losses}</span>
                         </td>
                         <td className="px-3 py-3 lg:py-3.5 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
                           {sym.winRate.toFixed(0)}%
