@@ -215,6 +215,8 @@ apiRouter.get('/trades', async (req: Request, res: Response) => {
       totalMatching: result.totalMatching,
       totalAll: result.totalAll,
       filteredNetPnl: result.filteredNetPnl,
+      filteredWins: result.filteredWins,
+      filteredLosses: result.filteredLosses,
       symbols: result.symbols,
       hasMore: result.hasMore,
       trackedBalance,
