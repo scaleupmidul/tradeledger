@@ -143,6 +143,8 @@ export interface TradeQueryResult {
   totalMatching: number;
   totalAll: number;
   filteredNetPnl: number;
+  filteredWins: number;
+  filteredLosses: number;
   totalAllNetPnl: number;
   symbols: string[];
   hasMore: boolean;
@@ -206,9 +208,16 @@ export async function queryTrades(opts: TradeQueryOptions = {}): Promise<TradeQu
       col.countDocuments(filter),
       col.countDocuments({}),
       col.distinct('symbol'),
-      col.aggregate<{ total: number }>([
+      col.aggregate<{ total: number; wins: number; losses: number }>([
         { $match: filter },
-        { $group: { _id: null, total: { $sum: '$pnl' } } },
+        {
+          $group: {
+            _id: null,
+            total: { $sum: '$pnl' },
+            wins: { $sum: { $cond: [{ $gt: ['$pnl', 0] }, 1, 0] } },
+            losses: { $sum: { $cond: [{ $lt: ['$pnl', 0] }, 1, 0] } },
+          },
+        },
       ]).toArray(),
       col.aggregate<{ total: number }>([
         { $group: { _id: null, total: { $sum: '$pnl' } } },
@@ -216,6 +225,8 @@ export async function queryTrades(opts: TradeQueryOptions = {}): Promise<TradeQu
     ]);
 
     const filteredNetPnl = Number((filteredSumAgg[0]?.total ?? 0).toFixed(2));
+    const filteredWins = filteredSumAgg[0]?.wins ?? 0;
+    const filteredLosses = filteredSumAgg[0]?.losses ?? 0;
     const totalAllNetPnl = Number((allSumAgg[0]?.total ?? 0).toFixed(2));
     const symbols = symbolsRaw.filter((s): s is string => typeof s === 'string').sort();
 
@@ -224,6 +235,8 @@ export async function queryTrades(opts: TradeQueryOptions = {}): Promise<TradeQu
       totalMatching,
       totalAll,
       filteredNetPnl,
+      filteredWins,
+      filteredLosses,
       totalAllNetPnl,
       symbols,
       hasMore: limit !== undefined ? offset + trades.length < totalMatching : false,
@@ -261,7 +274,16 @@ export async function queryTrades(opts: TradeQueryOptions = {}): Promise<TradeQu
     return cmp * sortDirNum;
   });
 
-  const filteredNetPnl = Number(matched.reduce((acc, t) => acc + (Number(t.pnl) || 0), 0).toFixed(2));
+  let filteredSum = 0;
+  let filteredWins = 0;
+  let filteredLosses = 0;
+  for (const t of matched) {
+    const p = Number(t.pnl) || 0;
+    filteredSum += p;
+    if (p > 0) filteredWins += 1;
+    else if (p < 0) filteredLosses += 1;
+  }
+  const filteredNetPnl = Number(filteredSum.toFixed(2));
   const sliced = limit !== undefined ? matched.slice(offset, offset + limit) : matched.slice(offset);
 
   return {
@@ -269,6 +291,8 @@ export async function queryTrades(opts: TradeQueryOptions = {}): Promise<TradeQu
     totalMatching: matched.length,
     totalAll,
     filteredNetPnl,
+    filteredWins,
+    filteredLosses,
     totalAllNetPnl,
     symbols,
     hasMore: limit !== undefined ? offset + sliced.length < matched.length : false,
