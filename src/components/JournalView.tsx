@@ -53,6 +53,8 @@ export function JournalView({
   const [totalMatching, setTotalMatching] = useState(0);
   const [totalAll, setTotalAll] = useState(0);
   const [filteredNetPnl, setFilteredNetPnl] = useState(0);
+  const [filteredWins, setFilteredWins] = useState(0);
+  const [filteredLosses, setFilteredLosses] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -99,6 +101,8 @@ export function JournalView({
       setTotalMatching(res.totalMatching);
       setTotalAll(res.totalAll);
       setFilteredNetPnl(res.filteredNetPnl);
+      setFilteredWins(res.filteredWins);
+      setFilteredLosses(res.filteredLosses);
       setHasMore(res.hasMore);
     } catch (err) {
       if (reqIdRef.current !== thisReq) return;
@@ -124,6 +128,8 @@ export function JournalView({
       setTotalMatching(res.totalMatching);
       setTotalAll(res.totalAll);
       setFilteredNetPnl(res.filteredNetPnl);
+      setFilteredWins(res.filteredWins);
+      setFilteredLosses(res.filteredLosses);
       setHasMore(res.hasMore);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load more trades.');
@@ -189,7 +195,19 @@ export function JournalView({
             Trade Journal
           </h1>
           <p className="mt-1 text-xs lg:text-sm text-slate-500 dark:text-slate-400 tabular-nums">
-            Showing {trades.length} of {totalMatching} ({bounds.label}) · Net{' '}
+            Showing {trades.length} of {totalMatching} ({bounds.label})
+            {totalMatching > 0 && (
+              <>
+                {' '}· W/L{' '}
+                <span className="font-mono font-semibold">
+                  <span className="text-emerald-600 dark:text-emerald-400">{filteredWins}</span>
+                  <span className="text-slate-400 dark:text-slate-500">/</span>
+                  <span className="text-red-600 dark:text-red-400">{filteredLosses}</span>
+                </span>
+                {` (${((filteredWins / totalMatching) * 100).toFixed(0)}%)`}
+              </>
+            )}
+            {' '}· Net{' '}
             <span
               className={
                 filteredNetPnl > 0
