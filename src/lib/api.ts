@@ -28,6 +28,8 @@ export interface TradesPagePayload {
   totalMatching: number;
   totalAll: number;
   filteredNetPnl: number;
+  filteredWins: number;
+  filteredLosses: number;
   symbols: string[];
   hasMore: boolean;
   trackedBalance: number;
